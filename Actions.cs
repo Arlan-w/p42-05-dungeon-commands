@@ -95,4 +95,21 @@ public static class Actions
 
         return game.Shop.Buy(player, number);
     }
+    // Отдых: восстанавливает 2 HP.
+public static string Rest(Player player)
+{
+    player.Heal(2);
+    return "Вы отдохнули. Здоровье: " + player.Health + ".";
+}
+
+// Продажа предмета.
+public static string Sell(Game game, int number)
+{
+    Player player = game.Player;
+
+    if (!game.Map.IsShop(player.X, player.Y))
+        return "Торговца здесь нет. Он стоит на клетке $.";
+
+    return game.Shop.Sell(player, number);
+}
 }

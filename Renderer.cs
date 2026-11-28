@@ -87,4 +87,30 @@ public static class Renderer
 
         return text;
     }
+    // Список живых монстров (команда monsters).
+public static string MonstersText(Game game)
+{
+    string text = "Монстры:";
+    bool found = false;
+
+    foreach (Monster monster in game.Monsters)
+    {
+        if (monster.Health <= 0)
+            continue;
+
+        if (found)
+            text += ";";
+
+        text += " " + monster.Name +
+                " (" + monster.X + ", " + monster.Y + ")" +
+                " " + monster.Health + " HP";
+
+        found = true;
+    }
+
+    if (!found)
+        return "Монстров не осталось.";
+
+   return text + ".";
+}
 }

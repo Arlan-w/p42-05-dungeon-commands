@@ -38,4 +38,23 @@ public class Shop
         player.Bag.Add(item);
         return "Вы купили: " + item.Name + " за " + item.Price + " зол.";
     }
+    // Продажа предмета из сумки.
+public string Sell(Player player, int number)
+{
+    int index = number - 1;
+    Item item = player.Bag.Get(index);
+
+    if (item == null)
+        return "В сумке нет предмета с номером " + number + ".";
+
+    if (item.Kind == Item.Key)
+        return "Ключ продать нельзя.";
+
+    int price = item.Price / 2;
+
+    player.Bag.RemoveAt(index);
+    player.AddGold(price);
+
+    return "Вы продали: " + item.Name + " за " + price + " зол.";
+}
 }
